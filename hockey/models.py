@@ -53,7 +53,7 @@ class TeamSeason(Base):
     season = models.ForeignKey(Season, on_delete=models.CASCADE)
 
     def __str__(self):
-        display = f"{self.team.name} - {self.season.season_name}"  # ty: ignore[unresolved-attribute]
+        display = f"{self.team} - {self.season}"
         return display
 
 
