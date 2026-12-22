@@ -49,6 +49,7 @@ repo = "local"
 id = "lint_imports"
 name = "Lint imports"
 entry = "lint-imports"
-language = "system"
+language = "python"
 pass_filenames = false
 types = ["python"]
+additional_dependencies = ["import-linter>=2.15"]
