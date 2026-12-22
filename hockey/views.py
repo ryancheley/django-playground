@@ -6,8 +6,8 @@ from django.views.decorators.http import require_POST
 from django.views.generic import FormView
 from neapolitan.views import CRUDView
 
-from .forms import SeasonForm
-from .models import Conference, Division, Season, Team, TeamSeason
+from .forms import SeasonForm, SweaterForm
+from .models import Conference, Division, Season, Sweater, Team, TeamSeason
 from .tasks import set_active_teams, sync_conferences, sync_divisions, sync_seasons, sync_team_season, sync_teams
 
 
@@ -38,6 +38,19 @@ def get_data(request):
 
     messages.info(request, "Sync started")
     return redirect("load-data")
+
+
+class SweaterView(LoginRequiredMixin, CRUDView):
+    model = Sweater
+    fields = ["sweater_number", "player", "autographed", "sweater_type"]
+    form_class = SweaterForm
+
+    def form_valid(self, form):
+        user = self.request.user
+        form.instance.author = user
+        form.instance.created_by = user
+        form.instance.modified_by = user
+        return super().form_valid(form)
 
 
 class SeasonView(LoginRequiredMixin, CRUDView):

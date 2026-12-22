@@ -12,14 +12,14 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/astral-sh/ty-pre-commit"
-rev = "v0.0.78" # ty version.
+rev = "v1.5.0" # ty version.
 hooks = [
   { id = "ty" },
 ]
 
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.16.6" # Ruff version.
+rev = "v0.17.8" # Ruff version.
 hooks = [
   # Run the linter.
   { id = "ruff-check", args = ["--fix"], types_or = ["python", "pyi"] },
@@ -30,7 +30,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/adamchainz/django-upgrade"
-rev = "1.32.0"
+rev = "1.33.0"
 hooks = [
     { id = "django-upgrade", args = ["--target-version", "6.1"] },
 ]
@@ -49,6 +49,7 @@ repo = "local"
 id = "lint_imports"
 name = "Lint imports"
 entry = "lint-imports"
-language = "system"
+language = "python"
 pass_filenames = false
 types = ["python"]
+additional_dependencies = ["import-linter>=2.15"]

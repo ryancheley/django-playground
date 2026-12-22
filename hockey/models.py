@@ -1,4 +1,5 @@
 from django.db import models
+from django.db.models.deletion import CASCADE
 
 from core.models import Base
 
@@ -52,5 +53,34 @@ class TeamSeason(Base):
     season = models.ForeignKey(Season, on_delete=models.CASCADE)
 
     def __str__(self):
-        display = f"{self.team.name} - {self.season.season_name}"  # ty: ignore[unresolved-attribute]
+        display = f"{self.team} - {self.season}"
+        return display
+
+
+class Player(Base):
+    first_name = models.CharField(max_length=255)
+    last_name = models.CharField(max_length=255)
+    ahl_url = models.URLField()
+
+    def __str__(self):
+        display = self.last_name
+        return display
+
+
+class SweaterType(Base):
+    sweater_type = models.CharField(max_length=100)
+
+    def __str__(self):
+        display = self.sweater_type
+        return display
+
+
+class Sweater(Base):
+    sweater_number = models.IntegerField()
+    autographed = models.BooleanField()
+    player = models.ForeignKey(Player, on_delete=CASCADE)
+    sweater_type = models.ForeignKey(SweaterType, on_delete=CASCADE)
+
+    def __str__(self):
+        display = f"{self.player} - {self.sweater_type}"
         return display

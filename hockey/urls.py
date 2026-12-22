@@ -6,6 +6,7 @@ from hockey.views import (
     DivisionView,
     SeasonFilterView,
     SeasonView,
+    SweaterView,
     TeamSeasonView,
     TeamView,
     get_data,
@@ -20,5 +21,6 @@ urlpatterns = [
     *TeamSeasonView.get_urls(roles={Role.LIST, Role.DETAIL}),
     *ConferenceView.get_urls(roles={Role.LIST, Role.DETAIL}),
     *DivisionView.get_urls(roles={Role.LIST, Role.DETAIL}),
+    *SweaterView.get_urls(),
     path("season-filter/", SeasonFilterView.as_view(), name="season-filter"),
 ]
