@@ -2,7 +2,17 @@ from django.contrib import admin
 
 from core.admin import BaseModelAdmin
 
-from .models import Conference, Division, Season, Team, TeamSeason
+from .models import Conference, Division, Player, Season, SweaterType, Team, TeamSeason
+
+
+@admin.register(Player)
+class PlayerAdmin(BaseModelAdmin):
+    pass
+
+
+@admin.register(SweaterType)
+class SweaterTypeAdmin(BaseModelAdmin):
+    pass
 
 
 @admin.register(TeamSeason)
